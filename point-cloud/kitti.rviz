@@ -1,0 +1,65 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /Status1
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/PointCloud2
+    Value: true
+    Enabled: true
+    Name: kitti_clusters
+    Topic:
+      Value: /kitti_clusters
+      Reliability Policy: Reliable
+      Depth: 3
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Color Transformer: RGB8
+    Position Transformer: XYZ
+    Style: Points
+    Size (Pixels): 3
+    Decay Time: 0.0
+    Alpha: 1.0
+  - Class: rviz_default_plugins/MarkerArray
+    Value: true
+    Enabled: true
+    Name: boxes_and_distances
+    Topic:
+      Value: /boxes_and_distances
+      Reliability Policy: Reliable
+      Depth: 3
+      History Policy: Keep Last
+      Durability Policy: Volatile
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 12
+    Background Color: 18; 30; 47
+  Enabled: true
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 37.0
+      Pitch: 1.27
+      Yaw: 4.71
+      Focal Point:
+        X: 20.0
+        Y: -1.0
+        Z: 0.0
+      Near Clip Distance: 0.001
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1480
+  Height: 920
+  X: 0
+  Y: 0

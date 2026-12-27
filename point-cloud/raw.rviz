@@ -1,0 +1,55 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /Status1
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/PointCloud2
+    Value: true
+    Enabled: true
+    Name: raw_map
+    Topic:
+      Value: /raw_map
+      Reliability Policy: Reliable
+      Depth: 3
+      History Policy: Keep Last
+      Durability Policy: Volatile
+    Color Transformer: RGB8
+    Position Transformer: XYZ
+    Style: Points
+    Size (Pixels): 2
+    Decay Time: 0.0
+    Alpha: 1.0
+  Global Options:
+    Fixed Frame: map
+    Frame Rate: 12
+    Background Color: 18; 30; 47
+  Enabled: true
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 340.0
+      Pitch: 1.15
+      Yaw: 4.72
+      Focal Point:
+        X: -10.0
+        Y: 46.0
+        Z: 4.0
+      Near Clip Distance: 0.001
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1480
+  Height: 920
+  X: 0
+  Y: 0
