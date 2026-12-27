@@ -1,4 +1,9 @@
-# ROS 2 与点云处理实验
+# ROS 2 机器人实验
+
+- [矿山地形与巡检车](mine-sim) · Gazebo 场景、差速车 URDF、Lite3 仿真脚本
+- [点云处理与回放](point-cloud) · 体素、ICP、聚类和可视化
+
+## 点云实验
 
 在 NumPy 和 SciPy 中实现点云处理，再用 ROS 2 Humble 和 RViz 查看结果。代码集中在 [point-cloud](point-cloud)。
 
