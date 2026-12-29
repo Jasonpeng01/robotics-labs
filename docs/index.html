@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1118">
+  <title>点云实验室 · Robotics Labs</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></symbol>
+  <symbol id="i-icp" viewBox="0 0 24 24"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></symbol>
+  <symbol id="i-cluster" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="9" rx="1"/><rect x="14" y="11" width="7" height="9" rx="1"/><path d="M4 19h4m9-14h3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 9A8 8 0 1 1 5 17"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="m12 4 10 5-10 5L2 9zM3 14l9 5 9-5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14m13-14-10 7 10 7z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4 20 12 6.5 20Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-tip" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zM10 21h4"/></symbol>
+</svg>
+<header>
+ <div class="bar wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" id="logo"></svg>点云实验室</div>
+  <nav aria-label="点云实验">
+    <button data-mode="icp" aria-pressed="true"><svg><use href="#i-icp"/></svg>配准回放</button>
+    <button data-mode="filter" aria-pressed="false"><svg><use href="#i-cube"/></svg>体素滤波</button>
+    <button data-mode="groups" aria-pressed="false"><svg><use href="#i-cluster"/></svg>障碍物聚类</button>
+  </nav>
+  <div class="links">
+    <button id="help"><svg><use href="#i-help"/></svg>指南</button>
+    <a href="https://github.com/Jasonpeng01/robotics-labs" target="_blank" rel="noopener"><svg><use href="#i-code"/></svg>GitHub</a>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <h1 id="title">物流堆场</h1><span class="badge" id="dataset">合成点云</span>
+  <button id="download"><svg><use href="#i-download"/></svg>导出数据</button>
+ </div>
+ <div class="workspace">
+  <section class="visual" aria-label="三维视图与控制">
+   <div class="stage" id="stage">
+    <canvas id="cloud" tabindex="0" aria-label="三维点云，拖动旋转，滚轮或双指缩放，方向键旋转"></canvas>
+    <div id="legend" class="legend"></div>
+    <div class="tools">
+     <button id="zoomIn" aria-label="放大" title="放大"><svg><use href="#i-plus"/></svg></button>
+     <button id="zoomOut" aria-label="缩小" title="缩小"><svg><use href="#i-minus"/></svg></button>
+     <button id="top" aria-label="切换俯视" title="切换俯视"><svg><use href="#i-top"/></svg></button>
+     <button id="reset" aria-label="重置视角" title="重置视角"><svg><use href="#i-reset"/></svg></button>
+     <button id="expand" aria-label="切换全屏" title="切换全屏"><svg><use href="#i-expand"/></svg></button>
+    </div>
+    <span class="gesture">拖动旋转 · 滚轮缩放</span>
+    <span id="scale"></span>
+   </div>
+   <div class="controls" id="playback">
+    <button id="prev" aria-label="上一步"><svg><use href="#i-back"/></svg></button>
+    <button id="play" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+    <button id="next" aria-label="下一步"><svg><use href="#i-next"/></svg></button>
+    <input type="range" id="timeline" min="0" value="0" aria-label="迭代步数">
+    <span id="step" class="number"></span>
+    <button id="speed" title="切换播放速度">1×</button>
+   </div>
+   <div class="controls" id="discrete" hidden></div>
+  </section>
+  <aside>
+   <div class="summary"><h2 id="method"></h2><div id="options" class="switch"></div></div>
+   <div id="readout"></div>
+   <div class="note"><svg><use href="#i-tip"/></svg><p id="tip"></p></div>
+  </aside>
+ </div>
+ <footer><span id="meta"></span><span>Robotics Labs &nbsp; / &nbsp; Jasonpeng01</span></footer>
+</main>
+<dialog id="guide">
+ <form method="dialog"><button aria-label="关闭"><svg><use href="#i-close"/></svg></button></form>
+ <h2>实验指南</h2><div id="instructions"></div>
+</dialog>
+<noscript>请启用 JavaScript 查看三维点云。</noscript>
+</body>
+</html>

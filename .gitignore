@@ -20,3 +20,6 @@ Thumbs.db
 *.jpg
 *.mp4
 *.out
+reports/
+!preview.jpg
+*.npz
